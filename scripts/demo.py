@@ -59,6 +59,7 @@ def main() -> None:
     )
 
     print("\nDone!  Check scripts/test_file.py for the fix.")
+    return
 
 
 if __name__ == "__main__":
