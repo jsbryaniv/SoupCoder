@@ -1,6 +1,7 @@
 
 # Code Style Guide — Project Structure
 
+
 ## Overall project layout
 
 Every project should be structured like a Python package.
@@ -17,9 +18,10 @@ A standard project should contain the following top-level files and directories:
 - .venv/
 - .env
 - .env-example
-- .gitignore
+- .gitignore (derived from GitHub Python template)
 
 Not every project will need additional directories, but this is the default foundation.
+
 
 ## README.md
 
@@ -34,6 +36,7 @@ It should usually include:
 The README is the main entry point for a human reader.  
 A new contributor should be able to open the repository and quickly understand what the project is for and how to get started.
 
+
 ## pyproject.toml
 
 pyproject.toml is the central configuration file for the project.
@@ -47,15 +50,25 @@ It should contain:
 
 Project configuration should be centralized in pyproject.toml whenever possible rather than being split across many separate config files.
 
+
 ## src/
 
 src/ contains the actual library code.
 
 All reusable code should live under src/, structured as if it were a true package intended for installation and reuse.  
 Code in src/ should be modular, importable, and independent of any one-off execution context.
-
-Do not place reusable business logic directly in top-level scripts.  
 If logic is worth keeping, testing, or reusing, it belongs in src/.
+
+The src/ directory should be organized as a clear hierarchy of submodules.
+Code should be grouped by responsibility.  
+Each submodule should have a clear conceptual role.
+Modules should be arranged to preserve one-directional imports and avoid circular dependencies.  
+Lower-level modules should not depend on higher-level modules.
+
+Some common submodules include:
+- src/utils/ for general-purpose utilities
+- src/data/ for data processing and transformations
+- src/model/ for domain-specific logic and modeling
 
 ## scripts/
 
@@ -76,30 +89,20 @@ They should primarily:
 
 Do not place core logic in scripts/ unless it is truly one-off and not worth reusing.
 
+
 ## .venv/
 
 .venv/ is the project-local virtual environment.
-
 Each project should maintain its own isolated virtual environment.  
 This keeps dependencies scoped to the project and avoids cross-project contamination.
+Always create the venv using `python -m venv .venv` to ensure it is properly configured for the project.
 
-The virtual environment should not be committed to version control.
 
-## .env
+## .env & .env-example
 
-.env stores environment-specific variables.
-
-This file is used for local secrets, machine-specific settings, tokens, API keys, and similar configuration that should not be committed.
-
-The .env file should not be committed to version control.
-
-## .env-example
-
-.env-example is required.
-
-It should define every environment variable the project expects, using placeholder or empty values as appropriate.  
-This file acts as documentation for required configuration.
-
+If a project requires environment variables, it should use .env and .env-example files to manage them. 
+The .env file should always be listed in the .gitignore to prevent sensitive information from being committed.
+The .env-example file should be included in version control to document the required environment variables.
 A contributor should be able to copy .env-example to .env and know exactly which fields must be filled in.
 
 ## .gitignore
@@ -107,49 +110,14 @@ A contributor should be able to copy .env-example to .env and know exactly which
 .gitignore should be copied from the standard GitHub Python template.
 
 Custom additions may be added at the bottom under a dedicated section:
-
+```
 # ------------------------------------
 # --- Custom Ignores
 # ------------------------------------
+```
 
 Do not scatter project-specific ignore rules throughout the file.  
 Keep custom rules grouped in one place.
-
-## Structure inside src/
-
-The src/ directory should be organized as a clear hierarchy of submodules.
-
-Modules should be arranged to preserve one-directional imports and avoid circular dependencies.  
-Lower-level modules should not depend on higher-level modules.
-
-Code should be grouped by responsibility.  
-Each submodule should have a clear conceptual role.
-
-## utils modules
-
-utils should contain general-purpose helper functions.
-
-These functions should be:
-- Broadly reusable
-- Independent of project-specific workflows
-- Reasonable to imagine existing outside the current module or package
-
-If a helper is tightly coupled to a specific domain, workflow, or module, it should not go in utils.  
-Place it in the module where it naturally belongs.
-
-utils is for genuinely general functionality, not for miscellaneous leftovers.
-
-## Module hierarchy
-
-Submodules should be ordered so imports flow in one direction.
-
-In general:
-- General-purpose modules sit lower in the hierarchy
-- Domain-specific modules depend on more general modules
-- High-level orchestration modules sit near the top
-
-Avoid circular imports entirely.  
-If two modules need each other, the boundary is probably wrong and the structure should be reconsidered.
 
 ## Summary
 
