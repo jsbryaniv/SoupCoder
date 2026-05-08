@@ -9,7 +9,9 @@ This chapter defines both:
 
 ## Section 1: Function Code Style
 
-### 1. Top comment
+First let us discuss the code style rules for writing individual functions.
+
+### Top comment
 
 Every function should have a one-line comment directly above it that explains what the function does.
 
@@ -22,7 +24,7 @@ def compute_feature_vector(...) -> np.ndarray:
 ```
 
 
-### 2. Typed arguments and return
+### Typed arguments and return
 
 All function arguments must have explicit type annotations.
 All functions must also declare their return type.
@@ -36,7 +38,7 @@ def scale_vector(x: np.ndarray, factor: float) -> np.ndarray:
 ```
 
 
-### 3. Defaults, optional arguments, and argument kinds
+### Defaults, optional arguments, and argument kinds
 
 Default values must be explicit and safe.
 
@@ -69,7 +71,7 @@ def smooth_signal(
 ```
 
 
-### 4. Docstring (NumPy required)
+### Docstring (NumPy required)
 
 A NumPy-style docstring is required for standard functions.
 
@@ -105,7 +107,7 @@ def normalize_counts(counts: np.ndarray) -> np.ndarray:
 Leave exactly one blank line after the docstring before function logic begins.
 
 
-### 5. Logic structure
+### Logic structure
 
 Function bodies should be split into clear logical blocks, following Chapter 2.
 
@@ -125,7 +127,7 @@ Function bodies should be split into clear logical blocks, following Chapter 2.
 ```
 
 
-### 6. Return style
+### Return style
 
 The final return statement should return a named variable, not an inline expression with logic.
 
@@ -144,7 +146,7 @@ Exception:
 - If the function is truly trivial and can be written as a single short line (under 100 characters), inline return is acceptable.
 
 
-### 7. Exceptions to code-style rules
+### Exceptions to code-style rules
 
 The following exceptions are allowed:
 
@@ -160,7 +162,9 @@ def add_one(x: int) -> int:
 
 ## Section 2: Function Philosophy
 
-### 1. Clear inputs and outputs
+Next let us discuss the architectural design principles for functions in this codebase.
+
+### Clear inputs and outputs
 
 Functions should have explicit, predictable inputs and outputs.
 
@@ -171,7 +175,7 @@ Functions should have explicit, predictable inputs and outputs.
 Readers should understand what goes in and what comes out without inspecting internal implementation details.
 
 
-### 2. Separation of concerns via wrappers
+### Separation of concerns via wrappers
 
 Functions should be modular and composable.
 Do not combine unrelated phases in one large function.
@@ -184,7 +188,7 @@ In particular:
 I/O should not be mixed with core business logic.
 
 
-### 3. Avoid behavior-changing arguments
+### Avoid behavior-changing arguments
 
 Do not overload one function with arguments that fundamentally change behavior or output contract.
 
@@ -197,7 +201,7 @@ If behavior branches significantly, split into:
 - Separate wrapper/router functions for each behavior
 
 
-### 4. Avoid mutation and side effects
+### Avoid mutation and side effects
 
 Prefer pure functions whenever practical.
 
@@ -208,7 +212,7 @@ Prefer pure functions whenever practical.
 If side effects or mutation are required, document them explicitly in the docstring and keep them localized.
 
 
-### 5. Fail fast, fail clear
+### Fail fast, fail clear
 
 Validate assumptions early and raise explicit errors when inputs are invalid.
 

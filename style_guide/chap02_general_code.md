@@ -75,6 +75,17 @@ This improves readability, allows for better tooling support (e.g. autocompletio
 If you must use strings (e.g. for dynamic access), consider defining constants for the keys to improve readability and maintainability.
 
 
+## Structured data over raw dictionaries
+
+For internal structured data, prefer typed objects and attributes over raw string-key dictionaries.
+
+- Prefer dataclasses or typed classes for stable schemas
+- Reserve dictionaries for dynamic schemas or boundary data (e.g. API payloads, endpoint I/O)
+- Avoid passing raw `dict[str, Any]` through core logic when structure is known
+
+This improves refactor safety, static checking, and IDE tooling (rename, autocomplete, jump-to-definition).
+
+
 ## Naming conventions
 
 Use consistent and descriptive naming.
