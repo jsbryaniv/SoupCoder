@@ -14,6 +14,8 @@ short however many motifs the guide gathers, and every motif file links back her
 
 ## Motifs
 
+- [Function Router](motifs/function_router.md): a task with several interchangeable backends gets one public function
+  that routes each call to the chosen engine, with each engine in its own module in an `engines/` folder below it.
 - [Unset](motifs/unset.md): an attribute filled in after the object is created starts as an `Unset` marker instead of
   `None`, so it keeps its real type, and a forgotten check fails loudly.
 
@@ -27,6 +29,7 @@ shape:
 - The rule, written like any rule in the guide: a heading that states it and a sentence that restates it.
 - **The problem**: the situation that keeps coming up, and why the obvious approach fails.
 - **The solution**: the pattern, and why it works.
+- **Layout**: where the pattern's files go, when it spans more than one.
 - **Usage**: a short example of the pattern in use.
 - **When not to use it**: the cases where the obvious approach is right after all.
 - **Implementation**: the complete code, when the motif needs a module of its own. It follows every rule in the guide.

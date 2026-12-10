@@ -497,6 +497,9 @@ def predict(model: Model, batch: Batch) -> Predictions:
     ...
 ```
 
+Choosing an engine is not a mode. Engines are interchangeable ways to do the same job, with the same arguments and the
+same output type, and the choice between them goes through a [function router](motifs/function_router.md).
+
 *Checked by: review*
 
 ### Avoid mutation and side effects

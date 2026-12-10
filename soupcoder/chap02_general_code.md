@@ -355,6 +355,10 @@ if order.status == OrderStatus.PAID:
 Values that belong to one particular dataset or problem, such as its column names, never live in `src/` at all. See
 [Chapter 11](chap11_library_code.md).
 
+The one exception is the engine of a [function router](motifs/function_router.md). The router's methods are already
+the list of engines, so code names an engine by its route method, as in `engine=ForecastRouter.neural`, and
+configuration by the method's name.
+
 *Checked by: review*
 
 ### Use attributes instead of string keys

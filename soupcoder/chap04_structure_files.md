@@ -230,7 +230,8 @@ from myproject.utils.io import load_json as load_json_myproject
 A name used only by the test at the bottom of a file is imported inside `test_file`, not at the top. A top-level import
 runs whenever the module is imported, so `import pytest` at the top would make pytest a runtime dependency of the
 library, even though the project installs it only for development. Keeping test imports in the test also keeps the
-file's import block an honest list of what the code itself depends on.
+file's import block an honest list of what the code itself depends on. The only other import inside a function is an
+engine's, in a [function router](motifs/function_router.md), so that a heavy backend loads only when its engine runs.
 
 ```python
 # Define test
