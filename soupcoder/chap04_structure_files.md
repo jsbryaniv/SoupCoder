@@ -76,7 +76,7 @@ Imports come in three sections, always in this order, each under its header comm
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from typing import Any, Dict, List
+    from typing import Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple
     from torch import Tensor
 
 # Regular imports
@@ -100,15 +100,17 @@ optionally order the lines from shortest to longest, so the block has a stable v
 
 Every file's annotation section has the same three parts. `from __future__ import annotations` comes first, so that
 annotations are never evaluated at runtime and may name things that exist only for the type checker. Then
-`from typing import TYPE_CHECKING` on its own. Then the `if TYPE_CHECKING:` block, which always imports the fixed
-minimum `Any, Dict, List` from `typing`, plus any other `typing` names the file uses in annotations.
+`from typing import TYPE_CHECKING` on its own. Then the `if TYPE_CHECKING:` block, which always imports the same
+fixed set of common `typing` names, `Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple`, plus any
+other `typing` names the file uses in annotations. The fixed set is exactly the list of names the `pyproject.toml`
+template in [Chapter 3](chap03_structure_project.md) allows to go unused, so a file never has to trim it.
 
 ```python
 # Annotation imports
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from typing import Any, Dict, List
+    from typing import Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple
 ```
 
 Inside the block, the `typing` names are used only by the type checker, which is all most files need. A file that
@@ -120,7 +122,7 @@ never hides a runtime dependency.
 ```python
 # Annotation imports
 from __future__ import annotations
-from typing import TYPE_CHECKING, Any, Dict, List
+from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple
 if TYPE_CHECKING:
     pass
 ```
@@ -139,7 +141,7 @@ or local import.
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from typing import Any, Dict, List
+    from typing import Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple
     from myproject.forecast.forecaster import Forecaster
 ```
 
@@ -162,7 +164,7 @@ file.
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from typing import Any, Dict, List
+    from typing import Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple
 
 # Types for station data
 Series = List[float]
@@ -175,7 +177,7 @@ Series = List[float]
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from typing import Any, Dict, List
+    from typing import Any, Callable, Dict, Iterable, Iterator, List, Sequence, Set, Tuple
 
 # Regular imports
 from typing import List
@@ -218,6 +220,33 @@ from other_library import load_json
 
 # Local imports
 from myproject.utils.io import load_json as load_json_myproject
+```
+
+*Checked by: review*
+
+
+### Import test-only names inside the test
+
+A name used only by the test at the bottom of a file is imported inside `test_file`, not at the top. A top-level import
+runs whenever the module is imported, so `import pytest` at the top would make pytest a runtime dependency of the
+library, even though the project installs it only for development. Keeping test imports in the test also keeps the
+file's import block an honest list of what the code itself depends on.
+
+```python
+# Define test
+def test_file() -> None:
+    """Module-level smoke test."""
+
+    # Import test tools
+    import pytest
+
+    # Reject an empty vector
+    with pytest.raises(ValueError):
+        normalize(x=np.zeros(3))
+
+    # Done
+    print(f"All tests passed for {__file__}")
+    return
 ```
 
 *Checked by: review*
@@ -278,7 +307,9 @@ In `scripts/`, only a file that is run directly ends with `main`. A module that 
 run on its own, such as a registry of configuration or a set of functions shared by several scripts, ends with
 neither.
 
-The test is the file's documentation. It shows how the module is used, so a reader learns the module's purpose and API
+The test is the file's documentation, following the
+[colocation principle](chap01_overview.md#colocation-of-code-tests-and-documentation) of Chapter 1. It shows how the
+module is used, so a reader learns the module's purpose and API
 by reading it, and a passing test means that documentation is current. Write it as an example first and a check
 second.
 

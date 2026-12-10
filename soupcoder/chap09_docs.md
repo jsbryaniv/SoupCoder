@@ -36,7 +36,8 @@ src/package/checkout/
 
 ### Keep docs short
 
-In `docs/`, less is more, the opposite of "redundancy is good" in code. Explain the top-level picture and the most
+In `docs/`, less is more, the opposite of "redundancy is good" in code, as
+[Chapter 1](chap01_overview.md#redundancy-in-code-brevity-in-docs) sets out. Explain the top-level picture and the most
 important details, and stop there. Long documents go unread, and every extra sentence is one more thing that can go
 stale. When a doc grows, cut it before splitting it.
 
@@ -67,10 +68,9 @@ docs/
 ├── features/          # one doc per major feature
 │   ├── checkout.md
 │   └── catalog.md
-├── journal/           # agents' dated log of decisions and findings
-│   ├── README.md      # the journal's landing page
-│   └── 2026-10.md
-└── soupcoder/         # this style guide
+└── journal/           # agents' dated log of decisions and findings
+    ├── README.md      # the journal's landing page
+    └── 2026-10.md
 ```
 
 - `docs/README.md` is the hub: a few sentences on the project and a link to every other doc.
@@ -78,6 +78,9 @@ docs/
 - `docs/features/` holds one doc per major feature, and nothing else.
 - `docs/journal/` holds the agents' journal, one file per month, behind a landing page, `docs/journal/README.md`, that
   the hub links to (see [Chapter 13](chap13_agents.md)).
+
+This style guide is never copied into `docs/`. A project links to it at a pinned release instead (see
+[Chapter 13](chap13_agents.md)).
 
 This layout is the whole of the documentation that explains the code, and it is fixed. No other file anywhere in
 `docs/` explains the code: every feature doc goes in `features/`, so a reader always knows where to find one. The
@@ -102,7 +105,6 @@ docs/
 ├── inventory.md
 ├── features/
 ├── journal/
-├── soupcoder/
 ├── presentations/     # slides about the project
 └── guides/            # instructions for the people who use its results
 ```
@@ -179,8 +181,7 @@ before adding anything new, and split it into two features only when it truly co
 
 The usage section shows the common call in a code example of a few lines, so a reader sees how to use the feature
 without leaving the page. It then links to the colocated test that shows the full picture. The test runs and the
-example does not, so the example stays minimal, and the Soup Coder check before every PR confirms that each name it
-uses still exists.
+example does not, so the example stays minimal, and a rename in the code must update every name the example uses.
 
 *Checked by: review*
 
@@ -222,7 +223,7 @@ is used, which inputs are valid, or what `None` means. A default appears only in
 one place.
 
 Argument and attribute meanings live here, not in the feature docs. The signature and the names and types in each
-section repeat the code, so the Soup Coder check before every PR compares them with the real code.
+section repeat the code, so a change to a major function's signature updates its inventory entry in the same change.
 
 An object entry:
 

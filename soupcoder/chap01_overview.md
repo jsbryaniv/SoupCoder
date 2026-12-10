@@ -168,8 +168,8 @@ Well-formatted code reduces cognitive load and makes structure immediately appar
 
 Redundancy is good in code: explicit steps, named intermediate values, and a comment over every block, even where the
 code could speak for itself. A docstring repeats the names of a function's arguments so that a reader sees them in a
-hover tooltip, and the Soup Coder check run before every PR flags any docstring that no longer matches its signature.
-Docstrings stay short all the same: each is a concise reminder, not full documentation.
+hover tooltip, so a change to the signature must update the docstring with it. Docstrings stay short all the same:
+each is a concise reminder, not full documentation.
 
 In `docs/` the opposite holds: less is more. Project documentation sits far from the code, where nothing keeps a
 repeated fact in sync, and long documents go unread. Docs explain only the top-level picture and the most important

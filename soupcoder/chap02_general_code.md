@@ -19,10 +19,11 @@ code, and avoid scattered lines that break the flow of a step.
 
 ### Put a comment above every block
 
-Every block gets a one-line comment directly above it that says what the block does. A block may hold several lines,
-and the comment covers all of them. A block of a single line still gets its comment, even when the operation looks
-obvious. Reading only the comments should tell the whole story of a function. Skipping the comment on an "obvious"
-block is tempting, but it breaks that story, and it leaves every writer to decide what counts as obvious.
+Every block gets a one-line comment directly above it that says what the block does. A block may hold several lines, and
+the comment covers all of them. A block of a single line still gets its comment, even when the operation looks obvious.
+As [Chapter 1](chap01_overview.md#clarity-is-the-highest-priority) sets out, reading only the comments should tell the
+whole story of a function. Skipping the comment on an "obvious" block is tempting, but it breaks that story, and it
+leaves every writer to decide what counts as obvious.
 
 *Avoid:*
 
@@ -89,7 +90,8 @@ docstring, never onto a second comment line.
 
 Once the comment above a block says clearly what it does and why, the code beneath it may be as compact or as complex
 as the task needs. Deep nesting, dense comprehensions and ternaries are all allowed. Several related lines can stack in
-one block under one comment. The comment documents the block, and the code below it documents itself.
+one block under one comment. As [Chapter 1](chap01_overview.md#clarity-is-the-highest-priority) puts it, the comment
+documents the block, and the code below it documents itself.
 
 ```python
 # Measure the distance between every pair of active stations
@@ -143,6 +145,7 @@ long line does.
 ### Align related lines
 
 Align consecutive assignments, dict entries and trailing comments, so the eye can read names and values as columns.
+Alignment is the main way code meets the [aesthetics principle](chap01_overview.md#aesthetics-matter) of Chapter 1.
 A blank line or a comment ends an aligned group, so each block aligns on its own.
 
 ```python
@@ -270,9 +273,12 @@ if (
 
 ### Call functions with keyword arguments
 
-When a call passes more than one argument, name each one. A call with keywords reads correctly without opening the
-signature, survives a reordering of the parameters, and is updated by the IDE when a parameter is renamed. Positional
-arguments are unstable to changes in the signature, especially when several share a type.
+Name every argument in a call to a project function, even when there is only one. A call with keywords reads correctly
+without opening the signature, survives a reordering of the parameters, and is updated by the IDE when a parameter is
+renamed. Positional arguments are unstable to changes in the signature, especially when several share a type. Naming
+even a single argument keeps every use of a parameter searchable as `name=`, and lets a second argument be added later
+without touching the first. It is one of the ways the guide keeps
+[every reference visible to tools](chap01_overview.md#every-reference-is-visible-to-tools).
 
 *Avoid:*
 
@@ -300,7 +306,8 @@ expects it that way, as in `np.linalg.norm(x, axis=1)` or `len(orders)`.
 
 In core `src/` code, a string used to index into something or to build a path is a named constant, defined once and
 imported wherever it is used. A misspelled string key or file name still runs, and fails silently somewhere else. A
-constant turns the same mistake into a name the linter catches and the IDE can rename.
+constant turns the same mistake into a name the linter catches and the IDE can rename, keeping the reference
+[visible to tools](chap01_overview.md#every-reference-is-visible-to-tools).
 
 *Avoid:*
 
@@ -353,7 +360,9 @@ Values that belong to one particular dataset or problem, such as its column name
 ### Use attributes instead of string keys
 
 For internal structured data, use typed objects with attributes, not dictionaries with string keys. `forecast.high` is
-checked by the type checker, autocompletes, and renames with the IDE; `forecast["high"]` does none of these.
+checked by the type checker, autocompletes, and renames with the IDE; `forecast["high"]` does none of these, which
+is why Chapter 1 names string keys as the first reference
+[tools cannot see](chap01_overview.md#every-reference-is-visible-to-tools).
 Reserve dictionaries for schemas that are truly dynamic and for data at system boundaries, such as file contents and
 API payloads, and avoid passing raw `Dict[str, Any]` through core logic when the structure is known. See
 [Chapter 6](chap06_classes.md) for dataclasses.

@@ -47,7 +47,7 @@ and this guide. Then come these sections, in this order, leaving out any that wo
 
 This project runs a library's lending service: the catalog, member accounts, loans and late fees. Start with the
 [docs home](docs/README.md) and the [inventory](docs/inventory.md). Code follows the
-[Soup Coder](docs/soupcoder/chap01_overview.md) style guide.
+[Soup Coder v1.0.0](https://github.com/jsbryaniv/SoupCoder/blob/v1.0.0/soupcoder/chap01_overview.md) style guide.
 
 ## Workflow
 
@@ -91,6 +91,28 @@ src/package/
 
 ```markdown
 The major objects and functions are listed in the [inventory](docs/inventory.md).
+```
+
+*Checked by: review*
+
+### Link to Soup Coder at a pinned release
+
+A project never keeps its own copy of this guide. `AGENTS.md` links to the guide's repository at the release the
+project follows, with the release tag in the URL, as in the example above. A copy drifts from the guide as soon as
+either one changes, and no one can tell which rules it holds. A pinned link always shows exactly the rules the project
+follows, and moving to a newer release is a one-line change, made on purpose when the project is ready for its rules.
+
+*Avoid:*
+
+```markdown
+Code follows the [Soup Coder](docs/soupcoder/chap01_overview.md) style guide.
+```
+
+*Prefer:*
+
+```markdown
+Code follows the
+[Soup Coder v1.0.0](https://github.com/jsbryaniv/SoupCoder/blob/v1.0.0/soupcoder/chap01_overview.md) style guide.
 ```
 
 *Checked by: review*
@@ -184,7 +206,7 @@ was done or found, why, and links to any file or doc that changed, in a few line
 
 Forecasts were recomputed on every request, about 1.8 s each, so the station map took 40 s to load. Caching each
 forecast by station and hour brings a map load under 2 s; a forecast is recomputed when a new hour starts.
-Changed: `get_forecast` reads the cache first. Documented in [Forecasting](../features/forecasting.md).
+Changed: `load_forecast` reads the cache before computing. Documented in [Forecasting](../features/forecasting.md).
 ```
 
 *Checked by: review*
@@ -216,10 +238,10 @@ Instructions for task agents, the ones launched from the command line to do one 
 
 ```
 agents/
-└── soupcoder/
+└── docsync/
     ├── instructions.md       # what the agent is and what it does
-    ├── check_docstrings.py   # a script only this agent uses
-    └── review_docs.md        # sub-instructions it reads when a step needs them
+    ├── list_signatures.py    # a script only this agent uses
+    └── review_features.md    # sub-instructions it reads when a step needs them
 ```
 
 *Checked by: review*
@@ -245,36 +267,37 @@ Every instruction file has the same parts, in this order:
 7. **Constraints**: limits and notes, at the bottom.
 
 ```markdown
-# Soup Coder Reviewer
+# Docs Sync
 
-You are a code style reviewer. Your job is to bring one Python file in line with the Soup Coder style guide without
-changing what the code does.
+You are a documentation maintainer. Your job is to bring the project's inventory and feature docs in line with the
+code after a change, without touching the code itself.
 
 ## Context
 
-The project follows the Soup Coder style guide in `docs/soupcoder/`. Other agents and humans edit the code in
-parallel, so you change only the file you are given.
+The project documents its major objects and functions in `docs/inventory.md`, and each major feature in
+`docs/features/`. The code changes often, and an inventory entry drifts when its signature changes and the entry does
+not. Other agents and humans edit the code in parallel, so you change only the docs.
 
 ## Input
 
-- The path of one Python file.
+- The name of a branch to compare with `main`.
 
 ## Steps
 
-1. Read `docs/soupcoder/chap01_overview.md`, then the chapters that apply to the file.
-2. Run `ruff check` and `mypy` on the file, and fix what they report.
-3. Apply each rule marked *Checked by: review*, one block at a time.
-4. Run `python agents/soupcoder/check_docstrings.py` on the file, and fix every docstring it flags.
-5. Run `ruff check` and `mypy` again.
+1. Run `python agents/docsync/list_signatures.py`, which prints the signature of every object and function the
+   inventory lists.
+2. Compare each signature with its entry in `docs/inventory.md`, and update every entry that differs.
+3. Run `git diff main...<branch> --name-only` to list the changed files in `src/`.
+4. For each changed file, follow `agents/docsync/review_features.md` to check the feature docs that mention it.
 
 ## Output
 
-The file, edited in place, and a short report listing each rule you could not apply and why.
+The changed docs, edited in place, and a short report listing each inventory entry and feature doc you updated.
 
 ## Constraints
 
-- Never change behavior, saved file formats or public names.
-- Never edit any file other than the one you were given.
+- Never edit anything outside `docs/`.
+- Never add an inventory entry on your own; report a missing one instead.
 ```
 
 *Checked by: review*
@@ -290,8 +313,9 @@ folder, and have the step name that file by path.
 ### Put an agent's scripts beside its instructions
 
 A script that only one agent uses lives in that agent's folder, next to its instructions. Prefer a script over an
-instruction for any check that can be done deterministically, such as comparing docstrings with signatures: a script
-gives the same answer every time, and an agent does not. The scripts follow this guide like any other Python file.
+instruction for any check that can be done deterministically, such as listing the signatures of the inventory's
+functions: a script gives the same answer every time, and an agent does not. The scripts follow this guide like any
+other Python file.
 
 *Checked by: review*
 

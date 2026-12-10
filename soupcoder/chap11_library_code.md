@@ -3,7 +3,8 @@
 
 Back to the [overview](chap01_overview.md).
 
-Code in `src/` is a library, and the code in `scripts/` is the application that uses it. A library may speak its
+As [Chapter 1](chap01_overview.md#src-is-a-library-scripts-is-the-application) sets out, code in `src/` is a
+library, and the code in `scripts/` is the application that uses it. A library may speak its
 project's domain freely: a weather app's library is full of stations and readings. What it never does is assume the
 particular data it is applied to, the machine it runs on or the process around it. It takes those as arguments, and
 changes nothing outside what it returns. Everything specific to one dataset, one problem, one machine or one run

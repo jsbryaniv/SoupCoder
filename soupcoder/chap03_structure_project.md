@@ -52,9 +52,10 @@ reusing, it belongs in `src/`.
 
 ### Organize `src/` by responsibility
 
-Inside the package, code is grouped into submodules by responsibility, each with one clear conceptual role. Modules are
-arranged so that imports flow in one direction: lower-level modules never import higher-level ones, and cycles are not
-allowed, except for annotation-only imports. General utilities sit at the bottom, and domain logic builds on top of
+Inside the package, code is grouped into submodules by responsibility, each with one clear conceptual role. Modules
+follow the [hierarchy](chap01_overview.md#clear-hierarchy-of-modules) set out in Chapter 1: imports flow in one
+direction, lower-level modules never import higher-level ones, and cycles are not allowed, except for annotation-only
+imports. General utilities sit at the bottom, and domain logic builds on top of
 them.
 
 ```
@@ -69,7 +70,8 @@ src/
 
 ### Keep `src/` general
 
-Code in `src/` is a library, and `scripts/` applies it to a particular problem. Library code may speak its domain,
+As [Chapter 1](chap01_overview.md#src-is-a-library-scripts-is-the-application) sets out, code in `src/` is a
+library, and `scripts/` applies it to a particular problem. Library code may speak its domain,
 but each dataset's paths and columns, and each problem's schema and settings, live in scripts and are passed in.
 [Chapter 11](chap11_library_code.md) covers what stays out of `src/` in full.
 
@@ -82,8 +84,9 @@ utilities and development helpers. A script parses its configuration or argument
 `src/`, and coordinates their execution. Core logic does not go in a script unless it is truly one-off and not worth
 reusing.
 
-Scripts are held to the guide's styling only, not its enforcement: no linting, type checking or tests run on them
-(see [Chapter 1](chap01_overview.md)). The template below therefore checks `src/` alone.
+Scripts are held to the guide's styling only, not its enforcement: no linting, type checking or tests run on them (see
+[Chapter 1](chap01_overview.md#scripts-are-held-to-readability-not-enforcement)). The template below therefore checks
+`src/` alone.
 
 *Checked by: review*
 
@@ -137,9 +140,10 @@ The template does four things the defaults do not:
 - **It enables exactly the ruff codes the check lines name.** Enabling a whole family of rules would turn on rules
   that contradict the guide, such as docstring rules that expect NumPy's underlined sections. The one addition is
   `F`, ruff's baseline bug checks for undefined names and similar mistakes, which every project should run.
-- **It fits the guide's other rules.** It ignores unused imports, since the fixed `typing` imports are often unused.
-  It names `from __future__ import annotations` as a required import, which is what makes ruff enforce it. It turns
-  on preview mode for the named preview rules only, which `E251` needs, so that no other preview rule switches on.
+- **It fits the guide's other rules.** It lets the common `typing` names go unused, since the fixed annotation imports
+  often are, while still flagging every other unused import. It names `from __future__ import annotations` as a
+  required import, which is what makes ruff enforce it. It turns on preview mode for the named preview rules only,
+  which `E251` needs, so that no other preview rule switches on.
 - **It keeps every tool's cache in `.cache/`.** pytest, ruff and mypy each write a cache folder at the project root by
   default. The template sends them to `.cache/pytest`, `.cache/ruff` and `.cache/mypy`, so the root holds one cache
   folder, which the GitHub Python `.gitignore` already ignores. Python's own `__pycache__` folders cannot be moved
@@ -210,8 +214,12 @@ select = [
     "TC004",                            # ch4, ch7 runtime typing imports
     "PLW0603",                          # ch11 mutable globals
 ]
-ignore = [
-    "F401",    # the fixed typing imports are often unused
+
+# Let the fixed typing imports go unused
+[tool.ruff.lint.pyflakes]
+allowed-unused-imports = [
+    "typing.Any", "typing.Callable", "typing.Dict", "typing.Iterable", "typing.Iterator",
+    "typing.List", "typing.Sequence", "typing.Set", "typing.Tuple",
 ]
 
 # Require the future import in every file

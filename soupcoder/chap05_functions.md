@@ -149,8 +149,7 @@ say: no types, no defaults and no list of errors raised. Leave out an empty sect
 with no arguments or Returns for one that returns `None`, and never list `self` or `cls`. Put no blank line between
 sections, and exactly one blank line between the docstring and the first block of the body.
 
-The argument names repeat the signature, so the Soup Coder check before every PR flags any docstring whose arguments
-no longer match it.
+The argument names repeat the signature, so any change to the arguments changes the docstring in the same edit.
 
 *Avoid:*
 
@@ -257,18 +256,18 @@ allowed either.
 *Avoid:*
 
 ```python
-# Read a cached forecast, or compute a fresh one
-def get_forecast(path_forecast: str, readings: List[Reading]) -> Forecast:
+# Compute the shipping cost of an order
+def compute_shipping_cost(order: Order) -> float:
     """..."""
 
-    # Use the cache when it exists
-    if exists(path=path_forecast):
-        forecast = load_forecast(path=path_forecast)
-        return forecast
+    # Ship free above the threshold
+    if order.total >= TOTAL_FREE_SHIPPING:
+        cost = 0.0
+        return cost
 
-    # Compute a fresh forecast
-    forecast = compute_forecast(readings=readings)
-    return forecast
+    # Charge by weight
+    cost = order.weight * RATE_PER_KG
+    return cost
 ```
 
 ```python
@@ -285,17 +284,17 @@ def load_prices(path: str) -> Dict[str, float]:
 *Prefer:*
 
 ```python
-# Read a cached forecast, or compute a fresh one
-def get_forecast(path_forecast: str, readings: List[Reading]) -> Forecast:
+# Compute the shipping cost of an order
+def compute_shipping_cost(order: Order) -> float:
     """..."""
 
-    # Use the cache when it exists, or compute a fresh forecast
-    if exists(path=path_forecast):
-        forecast = load_forecast(path=path_forecast)
-        return forecast
+    # Ship free above the threshold, or charge by weight
+    if order.total >= TOTAL_FREE_SHIPPING:
+        cost = 0.0
+        return cost
     else:
-        forecast = compute_forecast(readings=readings)
-        return forecast
+        cost = order.weight * RATE_PER_KG
+        return cost
 ```
 
 ```python
@@ -319,9 +318,11 @@ def get_device(name: str | None) -> str:
 
 ### Route edge cases at the top
 
-The one exception is a quick router for edge cases at the very top of a function, before any of its logic, which may
-return early. It is seen before anything else and hides nothing that comes after it. Raising an error on bad input at
-the top is not a return, and is always allowed.
+The one exception is a router for edge cases at the very top of a function, which may return early. A router handles
+only trivial or degenerate input, such as an empty collection, a zero, or work that is already done, and returns
+either the input unchanged or a constant. It comes before any other logic, so it is seen first and hides nothing after
+it. A branch that does real work on either path, such as reading a cache or choosing between two computations, is not
+a router, and follows the rule above. Raising an error on bad input at the top is not a return, and is always allowed.
 
 ```python
 # Normalize each row of a matrix
@@ -396,7 +397,8 @@ or a global the function quietly reads. A reader should know what goes in and wh
 
 ### Split functions by responsibility
 
-Each function has one responsibility. In practice, the split is mostly between core logic and data I/O, and sometimes
+Each function has one responsibility, as [Chapter 1](chap01_overview.md#one-responsibility-one-function) sets out.
+In practice, the split is mostly between core logic and data I/O, and sometimes
 between the core logic and its pre- or post-processing. When reusable code mixes responsibilities, the top-level
 function becomes an orchestrator: it does the I/O and calls the core function, which runs and can be tested without
 any files.
@@ -438,9 +440,10 @@ core logic.
 
 ### Never write a single-use helper
 
-Never pull a block out into its own function only because it is a separate step. The block comment already names the
-step, and a helper used in one place makes the reader jump around the file to follow one task. A function earns its
-own definition by being a separate responsibility or by being reused.
+Never pull a block out into its own function only because it is a separate step. As in
+[Chapter 1](chap01_overview.md#one-responsibility-one-function), the block comment already names the step, and a helper
+used in one place makes the reader jump around the file to follow one task. A function earns its own definition by
+being a separate responsibility or by being reused.
 
 *Avoid:*
 
@@ -498,7 +501,8 @@ def predict(model: Model, batch: Batch) -> Predictions:
 
 ### Avoid mutation and side effects
 
-Prefer pure functions. Do not modify an input argument, and do not write to globals, files or external systems as a
+Prefer pure functions, as the [function-first framework](chap01_overview.md#function-first-framework) of Chapter 1
+asks. Do not modify an input argument, and do not write to globals, files or external systems as a
 hidden side effect. Return a new value instead of changing one in place. When mutation or a side effect is truly
 needed, say so in the docstring and keep it in one clearly named place, such as a `save_` function.
 

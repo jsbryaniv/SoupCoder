@@ -33,7 +33,7 @@ if discount < 0 or discount > 1:
 
 *Checked by: review*
 
-### Never use `assert` for validation in library code
+### Never use `assert` for validation outside tests
 
 `assert` is not a check in production code. Python skips every `assert` when run with optimizations (`python -O`),
 and a bare `AssertionError` says nothing about what was expected. In `src/` and `scripts/`, validate with an explicit
@@ -167,7 +167,8 @@ except KeyError as error:
 
 ### Fail fast, fail loud
 
-Errors surface the moment invalid input or invalid state appears. Never defer a failure you already know about, and
+This is Chapter 1's principle to [fail loudly](chap01_overview.md#fail-loudly), put into practice. Errors surface the
+moment invalid input or invalid state appears. Never defer a failure you already know about, and
 never continue running in a corrupted state. An immediate local failure is far easier to debug than a strange result
 downstream.
 

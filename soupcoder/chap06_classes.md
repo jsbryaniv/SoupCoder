@@ -83,7 +83,7 @@ class Interval:
 The constructor establishes a valid object and does nothing else. It validates the object's invariants, either itself
 or by calling a validation method, and sets its state explicitly. It never does heavy I/O, network calls or long
 workflows, and never changes anything outside the object. When construction needs expensive setup, such as loading
-from disk, put that in a `@classmethod` factory, such as `Model.load(path)`.
+from disk, put that in a `@classmethod` factory, such as `Model.load(path=path)`.
 
 *Checked by: review*
 
@@ -123,7 +123,7 @@ class RunState:
 
 Some classes are built in stages: the object is created first, and some attributes are filled in later. Represent an
 attribute that is intentionally not yet set with `Unset`, never with `None` when `None` is also a valid value. See the
-[`Unset` motif](chap10_motifs.md).
+[`Unset` motif](motifs/unset.md).
 
 *Checked by: review*
 
@@ -188,7 +188,8 @@ request or response payloads, and for external data that should pass through unc
 
 ### Make every dataclass keyword-only
 
-Every dataclass uses `kw_only=True`, so every construction names its fields. Renaming a field then updates every
+Every dataclass uses `kw_only=True`, so every construction names its fields, keeping each one
+[visible to tools](chap01_overview.md#every-reference-is-visible-to-tools). Renaming a field then updates every
 construction through the IDE, and reordering fields can never silently put a value in the wrong field, which
 positional construction allows whenever two fields share a type.
 
@@ -245,7 +246,9 @@ class TrainConfig:
 
 ### Classes model state; functions model workflows
 
-A class represents structured state and its invariants. Multi-step workflows and orchestration are functions. Do not
+This is Chapter 1's principle that [objects hold data, not behavior](chap01_overview.md#objects-hold-data-not-behavior),
+applied to design. A class represents structured state and its invariants. Multi-step workflows and orchestration are
+functions. Do not
 use a class as the default container for a procedural pipeline.
 
 *Checked by: review*

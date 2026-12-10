@@ -23,7 +23,8 @@ IDE cannot follow its values through a rename.
 Write container types with the capitalized generics from `typing`, such as `List[int]`, `Dict[str, int]` and
 `Tuple[str, ...]`, never the lowercase built-ins `list[int]` and `dict[str, int]`. The capital letter sets a type apart
 from a call to the container's constructor, so `List[str]` in a signature never reads like `list(names)` in a body.
-`Any`, `Dict` and `List` are always imported under `TYPE_CHECKING` (see [Chapter 4](chap04_structure_files.md)).
+The common generics, such as `Dict`, `List` and `Tuple`, are always imported under `TYPE_CHECKING` (see
+[Chapter 4](chap04_structure_files.md)).
 
 *Avoid:*
 
