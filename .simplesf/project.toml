@@ -1,0 +1,6 @@
+# This project's settings for SimpleSoftwareFactory. Whoever runs the project supplies their own logins.
+version = 1
+name = "Soup Coder"
+repo = "jsbryaniv/SoupCoder"
+daily_cap = 10
+workers = [{ name = "Worker", agent = "claude_code" }]
