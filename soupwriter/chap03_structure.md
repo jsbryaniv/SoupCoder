@@ -5,7 +5,8 @@ Back to the [overview](chap01_overview.md).
 This chapter covers how a text is laid out above the level of the sentence: its headings, its paragraphs, its lists
 and tables, and the order of its sections. Structure is what a skimming reader sees first. Done well, the headings and
 first lines tell the whole story, as
-[Chapter 1](chap01_overview.md#make-the-headings-and-first-lines-tell-the-whole-story) asks, and the reader can find the part they need without reading the rest.
+[Chapter 1](chap01_overview.md#make-the-headings-and-first-lines-tell-the-whole-story) asks, and the reader can find the part they need
+without reading the rest.
 
 
 ## Headings
