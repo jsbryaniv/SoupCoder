@@ -1,4 +1,4 @@
-# Soup Writer — Outline (draft for Shep's review)
+# Soup Writer — Outline
 
 *Status: approved by Shep on 2026-12-23. Written before Shep's planning doc reached `project/`; if the doc arrives and differs, the doc wins
 and this outline is revised to match.*

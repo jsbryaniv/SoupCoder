@@ -23,6 +23,7 @@ Chapter cards: #4 (overview) then #5, #6, #8–#14, moved to To Do on 2026-12-23
 - 2026-12-22: Goals proposed: Skim, Act, Trust. Ten chapters (see the outline).
 - 2026-12-22: Chapters merge into `soupwriter/` as drafts, unlinked from the README, until the final milestone.
   Chapter cards wait in Backlog until Shep approves the outline.
+- 2026-12-23: Shep approved the outline without sending the planning doc. Chapters start from the outline.
 - The coding guide is not reworked. No releases or tags unless Shep asks.
 
 ## Standing process
