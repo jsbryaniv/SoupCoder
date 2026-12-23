@@ -9,12 +9,12 @@ A prose style guide in `soupwriter/`, beside `soupcoder/`, in the same format. T
 
 ### Milestones (Shep is pinged only at these)
 
-1. **Outline review:** card #3, PR #7. Presented to Shep 2026-12-22.
+1. **Outline review:** card #3, PR #7. Approved by Shep and merged 2026-12-23.
 2. **Draft review:** card #15: consistency pass over all chapters, presented chapter by chapter.
 3. **Final:** card #16: revisions from the draft review, README link, `soupwriter/` no longer marked
    draft.
 
-Chapter cards: #4 (overview) then #5, #6, #8–#14, in Backlog until the outline is approved.
+Chapter cards: #4 (overview) then #5, #6, #8–#14, moved to To Do on 2026-12-23 after the outline was approved.
 
 ### Decisions
 

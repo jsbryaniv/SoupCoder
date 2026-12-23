@@ -1,6 +1,6 @@
 # Soup Writer — Outline (draft for Shep's review)
 
-*Status: Manager's draft, written before Shep's planning doc reached `project/`. Where the doc differs, the doc wins
+*Status: approved by Shep on 2026-12-23. Written before Shep's planning doc reached `project/`; if the doc arrives and differs, the doc wins
 and this outline is revised to match.*
 
 Soup Writer is the prose companion to Soup Coder: an opinionated style guide for writing docs, READMEs, PR
