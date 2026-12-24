@@ -131,8 +131,9 @@ A status report has these parts, in this order, leaving out any that would be em
 5. **Risks**: what could make the next part slip.
 
 A reader who reads only the first line knows whether to worry, and one who reads two knows what they must do, as
-[Chapter 3](chap03_structure.md#order-sections-by-what-the-reader-needs-first) asks. A short report is these parts as a few lines or plain paragraphs, with no headings, as
-[Chapter 3](chap03_structure.md#give-headings-to-long-texts-only) asks. This serves Skim and Act.
+[Chapter 3](chap03_structure.md#order-sections-by-what-the-reader-needs-first) asks. A short report is these parts as
+a few lines or plain paragraphs, with no headings, as [Chapter 3](chap03_structure.md#give-headings-to-long-texts-only)
+asks. This serves Skim and Act.
 
 *Avoid:*
 
