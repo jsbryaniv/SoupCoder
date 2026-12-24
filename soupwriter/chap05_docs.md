@@ -136,8 +136,8 @@ cart.add_item(product=coffee_beans, quantity=2)
 
 Docs describe the project as it is, in the present tense. Words that date a sentence, such as "new", "now supports",
 "recently changed" or "will soon", go stale on their own, and the reader cannot tell when they were true. How the
-project got here belongs in the commit history and the [journal](../soupcoder/chap13_agents.md#the-journal), not in the docs.
-This serves Trust.
+project got here belongs in the commit history and the [journal](../soupcoder/chap13_agents.md#the-journal), not in
+the docs. This serves Trust.
 
 *Avoid:*
 
