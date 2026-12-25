@@ -57,6 +57,10 @@ Write the figure, the name or the date where one exists: "3 of 40 runs failed" o
 "soon", "the `forecast` module" over "some of the code". A vague word cannot be checked, and a reader who cannot check
 a claim has to take it on faith. This serves Trust, and Act when the vague word was a deadline.
 
+A day name such as "Friday" is fine in a message read the same week. Anything kept and read over weeks, such as a
+plan, a roadmap or a decision record, uses the full date, `2027-01-08`, as
+[Chapter 7](chap07_plans.md#date-every-status-and-decision) asks.
+
 *Avoid:*
 
 ```
