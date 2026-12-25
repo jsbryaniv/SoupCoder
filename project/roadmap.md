@@ -25,6 +25,7 @@ Chapter cards: #4 (overview) then #5, #6, #8–#14, moved to To Do on 2026-12-23
   Chapter cards wait in Backlog until Shep approves the outline.
 - 2026-12-23: Shep approved the outline without sending the planning doc. Chapters start from the outline.
 - 2026-12-24: Commit message bodies wrap at 72 columns (git's convention), the one exception to Soup Writer's 120-column wrap. Set in ch6 (#10).
+- 2026-12-24: All ten chapters merged into `soupwriter/` (PRs #17–#26). Draft review card #15 moved to To Do.
 - The coding guide is not reworked. No releases or tags unless Shep asks.
 
 ## Standing process
