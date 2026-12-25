@@ -143,7 +143,8 @@ same day reads stale forecasts. The integration tests did not run.
 When something you wrote turns out wrong, say so in the same place, as soon as you know: a reply in the same thread,
 a new commit, a new dated record. Say what was wrong and what is true. Never fix it quietly, so that readers who saw
 the first version go on believing it. A correction given early costs one message; found late by someone else, it
-costs the trust in everything else you wrote. This serves Trust.
+costs the trust in everything else you wrote. A decision record is corrected the same way, by a new record, as
+[Chapter 7](chap07_plans.md#replace-a-decision-with-a-new-one-never-by-editing-it) sets. This serves Trust.
 
 *Prefer:*
 

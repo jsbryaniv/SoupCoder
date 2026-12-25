@@ -126,7 +126,8 @@ A status report has these parts, in this order, leaving out any that would be em
 
 1. **Status**: one line that stands alone, starting with "On track", "At risk" or "Blocked".
 2. **Needed from you**: the decision or help the reader must give, and by when.
-3. **Done**: what was finished since the last report, and what failed or was skipped, in the same list.
+3. **Done**: what was finished since the last report, and what failed or was skipped, in the same list and the
+   same plain words, as [Chapter 10](chap10_accuracy_tone.md#report-what-failed-as-plainly-as-what-worked) asks.
 4. **Next**: what comes next, with dates.
 5. **Risks**: what could make the next part slip.
 
@@ -160,15 +161,6 @@ Risks: the rerun fix may need the cache key changed, which would reopen review.
 A status report covers what moved since the last one, not everything the work has ever involved. A reader who has
 seen last week's report needs the difference, and a report that repeats it all hides what is new. Link to the plan
 for the full picture. This serves Skim.
-
-*Checked by: review*
-
-### Report what failed in the same place as what worked
-
-A failed test, a missed date or a skipped step goes in the Done part of the report with everything else, in the same
-plain words. It is never left for the reader to infer from what is missing, and never softened into "mostly". A
-reader who later finds a failure that a report left out stops trusting the reports. This is
-[Chapter 1](chap01_overview.md#state-what-was-checked-and-what-was-not) applied to reports. This serves Trust.
 
 *Checked by: review*
 

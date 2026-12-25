@@ -95,7 +95,8 @@ list the choice in your report. Stop and ask before deleting anything or changin
 
 Give the agent the facts it has no way to find itself, such as a decision made in a meeting, a deadline or why the
 work matters, and point by path or link to everything it can read on its own. Pasting a file into a prompt makes a
-second copy that goes stale, and costs context the agent needs for the work. This serves Skim and Trust.
+second copy that goes stale, and costs context the agent needs for the work. This is
+[Say it once, and link to it](chap01_overview.md#say-it-once-and-link-to-it) for agents. This serves Skim and Trust.
 
 *Avoid:*
 
@@ -180,9 +181,9 @@ Never push to `main`: every change goes through a pull request so a person revie
 Say what the agent's final report must contain, and in what shape: what it did, what it did not do or could not
 check, and any choice it made on its own. The report is all the reader sees of the work. An agent asked only for
 "a summary" tends to report successes and leave out the rest. Ask for what was skipped or failed in so many words, as
-[Chapter 1](chap01_overview.md#state-what-was-checked-and-what-was-not) asks of every report, and use the status
-report order of [Chapter 8](chap08_messages.md#give-every-status-report-the-same-sections) when the work is long. This
-serves Trust.
+[Chapter 10](chap10_accuracy_tone.md#report-what-failed-as-plainly-as-what-worked) asks of every report, and use the
+status report order of [Chapter 8](chap08_messages.md#give-every-status-report-the-same-sections) when the work is
+long. This serves Trust.
 
 *Prefer:*
 

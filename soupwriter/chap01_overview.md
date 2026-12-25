@@ -1,7 +1,5 @@
 # Soup Writer — Overview
 
-Back to the [overview](chap01_overview.md).
-
 Soup Writer is a style guide for prose written by humans and AI agents alike: docs, READMEs, commit messages, pull
 request descriptions, plans, reports and the messages people and agents send each other. It is the companion to
 [Soup Coder](../soupcoder/chap01_overview.md), the coding guide in this repository, and works the same way: short
@@ -103,7 +101,7 @@ nightly import fails once it fills.
 
 Every claim says how it is known: the test run, the file, the figure. What was skipped, failed or not checked is
 stated in the same place and voice as what worked, never buried or softened. A reader who finds one hidden failure
-stops trusting the rest. [Chapter 10](chap10_accuracy_tone.md) covers claims and confidence in full.
+stops trusting the rest. [Chapter 10](chap10_accuracy_tone.md) sets the rules for claims, confidence and failures.
 
 *Avoid:*
 

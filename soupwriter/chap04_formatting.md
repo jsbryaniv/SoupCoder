@@ -26,7 +26,9 @@ file shows which sentence changed, and the raw file reads well in any editor. A 
 limit moves whole to the next line; it is never split. Code blocks and tables are not wrapped.
 
 Text typed into a web form, such as a pull request description, an issue or a chat message, is not wrapped. Those
-forms keep every line break, so a wrapped paragraph shows up as a column of short lines.
+forms keep every line break, so a wrapped paragraph shows up as a column of short lines. Commit message bodies are
+the one exception to the 120-column wrap: they wrap at 72, as
+[Chapter 6](chap06_commits_prs.md#wrap-commit-bodies-at-72-columns) sets.
 
 *Checked by: review*
 

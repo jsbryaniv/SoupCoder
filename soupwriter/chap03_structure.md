@@ -207,7 +207,12 @@ This serves Skim and Act.
 ### Keep the same order for texts of the same kind
 
 Texts of one kind, such as every pull request description or every status report, use the same sections in the same
-order. A reader who has read one knows where to look in the next, and a missing section stands out. The later
-chapters set the order for each kind of text.
+order. A reader who has read one knows where to look in the next, and a missing section stands out. The orders are
+set where each kind of text is covered:
+
+- Commit messages and pull request descriptions: [Chapter 6](chap06_commits_prs.md)
+- Proposals, plans and decision records: [Chapter 7](chap07_plans.md)
+- Status reports and escalations: [Chapter 8](chap08_messages.md)
+- Agent instruction files: [Soup Coder Chapter 13](../soupcoder/chap13_agents.md#write-instructions-in-a-fixed-order)
 
 *Checked by: review*

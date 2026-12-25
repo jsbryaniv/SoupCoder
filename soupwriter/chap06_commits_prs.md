@@ -94,7 +94,8 @@ already see, not what they need to know. A description has these parts, in this 
 empty:
 
 1. **What changed and why**, in a sentence or two.
-2. **How it was tested**: what was run and what it showed, and what was not tested.
+2. **How it was tested**: the command, the count or the figure, and what was not tested. "Tested locally" tells
+   the reviewer nothing they can check, as [Chapter 10](chap10_accuracy_tone.md#say-how-you-know) explains.
 3. **What the reviewer must decide**: the open questions, the risky part to look at, or "nothing beyond the usual
    review".
 4. **Follow-ups**: work left for later, out of this change's scope.
@@ -125,26 +126,6 @@ of 1,480. I did not test a run where the provider is down.
 
 Please check the cache key in `StationCache`: it uses the station ID and the date, so two runs on one day share
 entries. Is that what we want for the rerun case?
-```
-
-*Checked by: review*
-
-### Say what was run, and what was not
-
-The testing part of a description names what was run and what it showed: the command, the count, the figure. "Tested
-locally" and "should work" tell the reviewer nothing they can check. What was not tested is said in the same place,
-as plainly, as [Chapter 1](chap01_overview.md#state-what-was-checked-and-what-was-not) asks. This serves Trust.
-
-*Avoid:*
-
-```
-Tested locally, everything looks good.
-```
-
-*Prefer:*
-
-```
-`pytest` passes (214 tests). The integration tests did not run: they need the staging database, which was down.
 ```
 
 *Checked by: review*
